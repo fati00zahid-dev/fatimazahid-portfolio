@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0D1117;
+  --color-charcoal: #131922;
+  --color-surface-hover: #17202C;
+  --color-electric: #00A8FF;
+  --color-sky-accent: #38BDF8;
+  --color-slate-line: #1E293B;
+  --color-ink: #F1F5F9;
+  --color-muted: #94A3B8;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0D1117;
+    color: #F1F5F9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0D1117;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(0, 168, 255, 0.28);
+    color: #F1F5F9;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38BDF8;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle data-privacy infographic dot/line backdrop */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 41, 59, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.28) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* Rounded card with thin glowing cyan border treatment */
+.cyber-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(19, 25, 34, 0.94) 0%, rgba(15, 20, 28, 0.96) 100%);
+  border: 1px solid rgba(0, 168, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 0 rgba(56, 189, 248, 0.08),
+    0 10px 30px -18px rgba(0, 0, 0, 0.7);
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    transform 260ms ease,
+    background-color 260ms ease;
+}
+
+.cyber-card:hover {
+  border-color: rgba(56, 189, 248, 0.52);
+  box-shadow:
+    inset 0 1px 0 0 rgba(56, 189, 248, 0.16),
+    0 0 28px -10px rgba(0, 168, 255, 0.28),
+    0 18px 36px -20px rgba(0, 0, 0, 0.85);
+}
+
+.cyber-card-subtle {
+  position: relative;
+  background-color: rgba(19, 25, 34, 0.88);
+  border: 1px solid #1E293B;
+  box-shadow: inset 0 1px 0 0 rgba(241, 245, 249, 0.03);
+  transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.cyber-card-subtle:hover {
+  border-color: rgba(0, 168, 255, 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgba(56, 189, 248, 0.08),
+    0 0 22px -12px rgba(0, 168, 255, 0.24);
+}
+
+/* Calm, restrained animations for the hero badge */
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes glow-breathe {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes node-pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes status-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%, 100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-orbit-slow {
+  transform-origin: 210px 210px;
+  animation: orbit-slow 46s linear infinite;
+}
+
+.animate-orbit-reverse {
+  transform-origin: 210px 210px;
+  animation: orbit-reverse 34s linear infinite;
+}
+
+.animate-glow-breathe {
+  animation: glow-breathe 5.5s ease-in-out infinite;
+}
+
+.animate-node-pulse {
+  animation: node-pulse 3.2s ease-in-out infinite;
+}
+
+.animate-status-ping {
+  animation: status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-modal-in {
+  animation: modal-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom scrollbar for dark surfaces */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 9999px;
+  border: 2px solid #0D1117;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2C3E57;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-glow-breathe,
+  .animate-node-pulse,
+  .animate-status-ping,
+  .animate-modal-in {
+    animation: none !important;
+  }
+
+  .cyber-card,
+  .cyber-card-subtle {
+    transition: none !important;
+  }
+}
